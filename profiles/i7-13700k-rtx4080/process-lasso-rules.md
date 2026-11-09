@@ -24,7 +24,7 @@ Config lives in `C:\ProgramData\ProcessLasso\config\prolasso.ini`. Before editin
 
 ## 2. Fewer Per-Game Rules
 
-- **Unreal Engine wildcard:** `*-win64-shipping.exe` → `0-15` covers most UE games in one rule. *(Untested here; verify on one game in the Lasso log before relying on it.)*
+- **Unreal Engine wildcard:** `*-win64-shipping.exe` → `0-15` covers most UE games in one rule. Verified on The Alters: it applied to the already-running game when `ProcessGovernor` restarted. Keep it at the end of `DefaultAffinitiesEx` so explicit per-game rules come first. ProBalance and Efficiency Mode exclusions are still added per exe.
 - **Keep `steam.exe` on `0-15`.** A game inherits its launcher's affinity, so with Steam on the P-cores, Steam games without a rule start on the P-cores anyway. Moving Steam to the E-Cores would also move those games there. Put `steamwebhelper.exe` (the Steam UI) on the E-Cores instead.
 
 ## 3. Background Apps
